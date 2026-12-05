@@ -70,7 +70,7 @@ Podrobně: `docs/STATE.md`, dluhy a pořadí `docs/sesny/START_SVOD.md`, rozhodn
 - [x] N-012 díly `lathe` a `rbox` (D-058, `src/xspace/solids.js`, T1g; bit po bitu jako xForge)
 - [x] zpráva pro sešnu A (Ondřej ji vloží); dodatky znění 11 ve `START_A.md` a `START_B.md`; regrese 1 051, 0 selhalo
 
-**Předávka main 03:** `docs/sesny/predavky/main03_predavka_2026-11-25.md` (25. 11. 1:04). **Teď:** čeká na sešny: zkouška zbraní (A3.1, B3.1) a zkouška textury světla na celém `complex_7` (B zapeče, A přečte a změří); potom zmrazit oba zkušební formáty (D-030). Mezitím zvuk z Arény (Z-2, D-051).
+**Předávka main 04:** `docs/sesny/predavky/main04_predavka_2026-12-05.md` (5. 12. v noci). **Předávka main 03:** `docs/sesny/predavky/main03_predavka_2026-11-25.md` (25. 11. 1:04). **Teď:** čeká na sešny: zkouška zbraní (A3.1, B3.1) a zkouška textury světla na celém `complex_7` (B zapeče, A přečte a změří); potom zmrazit oba zkušební formáty (D-030). Mezitím zvuk z Arény (Z-2, D-051).
 
 **Nálezy pro sešnu B ze sloučení nanečisto (25. 11. večer):** B-T5 a B-T10 končí `finish();` bez `process.exit(...)`, jejich selhání skupina nepozná; mez 60 s u zapečení `house_1` je v sandboxu těsná (43,8 až 82,4 s).
 
