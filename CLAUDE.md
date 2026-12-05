@@ -23,6 +23,8 @@ Chat se ztrácí, repo ne. Co má přežít sešnu, patří sem, ne do chatu.
 | Měření z T460 a rozpočty | `docs/mereni/`, `docs/06_ROZPOCTY.md` |
 | Předávky svodné sešny | `docs/sesny/predavky/` |
 | Co převzít ze staré hry Aréna v2 | `docs/prevzeti/ARENA.md` |
+| Mapa souborů (soubor, řádky, účel z prvního komentáře) | `docs/MAP.md` (generuje `std.py map .`; neupravovat ručně) |
+| Manifest projektu, deník pokusů a výjimky ze standardů | `project.json`, `.std/` (oddíl Standardy níže) |
 
 ## Jak to spustit
 
@@ -37,6 +39,16 @@ node tools/xspace-check.mjs packs/<balík> --strict      validátor dat
 ```
 
 Hra: `dist/xlab.html` (zlatý vzorek), `dist/xlab_gen.html?level=N` (levely sešny B). Ve hře F3 přehled, F4 buňky a portály, adresa `?bench` měří celý snímek.
+
+## Standardy
+
+Projekt dodržuje Ondřejovy standardy softwaru na etapě **S2 Produkt**: [github.com/OndrejKaplan-DRM/STANDARDS](https://github.com/OndrejKaplan-DRM/STANDARDS) (skill `sw-standardy`, nástroj `scripts/std.py`, jen Python 3). Rozhodnutí o auditu je D-059 (návrh N-301). Připoj STANDARDS (`add_repo`, owner `OndrejKaplan-DRM`, repo `STANDARDS`, přístup push), mělký klon vedle xEngine (cesta podle klonu, např. `S=../standards`) a `STD="python3 $S/scripts/std.py"`.
+
+- **Začátek sešny:** přečti `.std/lessons.md` (je-li) a v `.std/digest.md` oddíly Varování a Znovu zvážit; pak `$STD session start "co dnes" --repo .`
+- **Během sešny:** při události zapiš do deníku `.std/journal.jsonl`: pokus (`$STD log exp "…" --res ok|fail --why "…" --revisit "podmínka"`), slepou uličku, nečekanou cenu, osvědčený postup. Rozhodnutí dál do `docs/DECISIONS.md` (to je pravda rozhodnutí); deník je na pokusy a neúspěchy s podmínkou návratu. Deník smí psát každá sešna, `.std/.gitattributes` ho slučuje spojením řádků.
+- **Svodná před sloučením:** `$STD check . --ratchet` (vrací 1, když se proti `.std/baseline.json` něco zhoršilo), po sloučení `$STD map .` a `$STD accept .`. Výjimky ze standardů jen s důvodem a datem (`$STD waive`); `standards.json` se v projektu nemění.
+- **Konec sešny:** `$STD session end "shrnutí" --repo .`, potom přenes `.std/journal.jsonl` do `$S/denik/journal/xengine.jsonl` **spojením, ne přepsáním** (sešny A, B a svodná mají každá svou větev a jen svoje řádky): `awk '!s[$0]++' $S/denik/journal/xengine.jsonl .std/journal.jsonl > /tmp/j && mv /tmp/j $S/denik/journal/xengine.jsonl`, `$STD digest --global $S/denik/journal --out $S/denik/global.md`, ověřené lekce s rozsahem „všude“ do `$S/denik/lessons.md`, `git pull --rebase`, commit a push do `main` repa STANDARDS. Je to stálé pravidlo, neptej se. Ve STANDARDS měň jen `denik/` (nástroj a katalog patří hlavní sešně STANDARDS); falešný poplach kontroly = výjimka v projektu + podnět do `$S/denik/podnety/xengine.md`.
+- Licence projektu zatím není (čeká na Ondřeje); brána H1 je proto jen částečně splněná.
 
 ## Kdo jsi a jak mluvíš
 

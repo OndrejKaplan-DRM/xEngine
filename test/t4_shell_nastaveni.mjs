@@ -83,8 +83,26 @@ console.log('Úložiště');
   ok(!broken.persistent, 'nedostupné úložiště se hlásí jako dočasné');
   ok(broken.set('a', 5) === false && broken.get('a') === 5, 'dočasné úložiště drží hodnoty v paměti');
 
-  const none = createStore('hra.', undefined);
+  const none = createStore('hra.', null);
   ok(!none.persistent && none.set('a', 1) === false && none.get('a') === 1, 'úplně chybějící localStorage nevadí');
+
+  // N-301 (C3): v izolovaném iframu hází už čtení globalThis.localStorage; výchozí úložiště se čte uvnitř try
+  const desc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    get() {
+      throw new Error('SecurityError: přístup k localStorage zakázán');
+    },
+  });
+  let sandboxed = null;
+  try {
+    sandboxed = createStore('hra.');
+  } catch {
+    sandboxed = null;
+  }
+  if (desc) Object.defineProperty(globalThis, 'localStorage', desc);
+  else delete globalThis.localStorage;
+  ok(sandboxed && !sandboxed.persistent && sandboxed.set('a', 1) === false && sandboxed.get('a') === 1, 'čtení localStorage hází (izolovaný iframe): úložiště v paměti, žádná výjimka');
 
   const q = createStore('hra.', fakeBackend({ quota: 2 })); // 1. zápis je zkouška při vytvoření
   ok(q.set('a', 1) === true, 'zápis před zaplněním projde');

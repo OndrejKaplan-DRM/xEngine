@@ -9,9 +9,12 @@
     "tools": [
       "Claude"
     ],
-    "models": [],
+    "models": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5"
+    ],
     "tokens": "neznámé",
-    "note": "sešny svodná, A, B (docs/04_SESNY.md)"
+    "note": "sešny svodná, A, B (docs/04_SESNY.md); modely doložené u svodné main 03 a main 04 (předávky), u sešen A a B neuvedené"
   },
   "env": {
     "gpu_low": "Intel HD 520"
@@ -35,8 +38,8 @@
   },
   "std": {
     "stage": "S2",
-    "std_version": "1.0.0",
+    "std_version": "1.2.0",
     "changelog": "docs/STATE.md",
-    "owners": "CLAUDE.md → Co komu patří; změny jen návrhem docs/navrhy/N-301-standardy.md"
+    "owners": "CLAUDE.md → Co komu patří; nálezy auditu jdou vlastníkům oblastí (N-301, D-059)"
   }
 }

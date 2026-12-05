@@ -1,1 +1,12 @@
-{}
+{
+  "E5": {
+    "reason": "obrys fokusu zrušený jen na plátně hry (#view, #c v src/app/index.html), které se ovládá zámkem kurzoru, ne přechodem Tab; N-301 bod 9, D-059 (svodná main 04)",
+    "until": "2027-06-30",
+    "date": "2026-12-05"
+  },
+  "F4": {
+    "reason": "D-054: hra do 80 MB jako jeden HTML s daty (Ondřej 25. 11. 2026); mez 30 MB vstupu neplatí, rozpočet výstupu je v docs/06_ROZPOCTY.md; F4 neumí číst meze z project.json (podnět denik/podnety/xengine.md)",
+    "until": "2027-06-30",
+    "date": "2026-12-05"
+  }
+}

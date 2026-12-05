@@ -2,13 +2,17 @@
 // Hodnoty jsou JSON. `persistent` říká, jestli data přežijí zavření stránky;
 // volající to má uživateli sdělit, ne tiše selhat.
 
-export function createStore(prefix, backend = globalThis.localStorage) {
+// Výchozí úložiště se čte až uvnitř try: v izolovaném iframu (artefakt na claude.ai, sandbox bez allow-same-origin)
+// hází už samotné čtení globalThis.localStorage (SecurityError) a výchozí hodnota parametru by se vyhodnotila mimo try
+// (N-301, nález C3 auditu sw-standardy). backend === null znamená „bez trvalého úložiště“.
+export function createStore(prefix, backend) {
   let ls = null;
   try {
+    const b = backend === undefined ? globalThis.localStorage : backend;
     const probe = `${prefix}__zkouska`;
-    backend.setItem(probe, '1');
-    backend.removeItem(probe);
-    ls = backend;
+    b.setItem(probe, '1');
+    b.removeItem(probe);
+    ls = b;
   } catch {
     ls = null;
   }
