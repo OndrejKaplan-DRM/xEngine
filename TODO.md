@@ -15,9 +15,10 @@ Jediný přehled napříč sešnami. Podrobnosti jsou jinde (odkazy u řádků);
 
 | # | Co | Ptá se | Od | Podrobně |
 |---|---|---|---|---|
-| 1 | Další krok základu: a) okolní světlo zlatého vzorku × π a svítivosti N-105 (sešna A v 17:36 přešla na dělení π, D-049), b) zvuk z Arény (Z-2), c) předávka | svodná | 25. 11. večer | `docs/STATE.md` znění 11, `START_SVOD.md` body 6 a 4d |
-| 2 | Licence projektu (standard H1 a I2; STANDARDS má MIT) | svodná (N-301) | 5. 12. | `docs/navrhy/N-301-standardy.md`, D-059 |
-| 3 | Při příštím `?bench` na T460 poslat p95 času snímku, volání kreslení a trojúhelníky (atestace F2, F3) | svodná (N-301) | 5. 12. | D-059 |
+| 1 | Licence projektu (standard H1 a I2; STANDARDS má MIT) | svodná (N-301) | 5. 12. | `docs/navrhy/N-301-standardy.md`, D-059 |
+| 2 | Při příštím `?bench` na T460 poslat p95 času snímku, volání kreslení a trojúhelníky (atestace F2, F3) | svodná (N-301) | 5. 12. | D-059 |
+
+**Zodpovězeno 5. 12. 2026:** 22:41 svodné (main 04): další krok základu **(a) okolní světlo × π a svítivosti N-105, potom (b) zvuk z Arény (Z-2), potom (c) předávka** (D-060, D-061).
 
 **Zodpovězeno 25. 11. 2026:** 17:00 svodné (main 04): další krok základu **návrhy sešny B** v pořadí N-015 → N-014 → rozdělit `formats.js` → N-012 (zvuk z Arény i N-105 počkají, až sešna A dožene znění 6 až 10); **zpráva pro sešnu A** připravená svodnou (sešna A stojí od 0:02); „vnitřní kompartmentizace“ prefabů = **obojí**, a) přihrádky a police i b) kresba dřeva (pro sešnu B); body 6/ až 8/ zadání **potvrzené beze změny**. 0:49 svodné: **velikost hry až 80 MB** (D-054, předtím 25 MB); další krok základu **(a) atlas ploch a soubor textury světla (N-112)**. 0:00 svodné: textura světla N-110 **(a) bod 5 cm** (D-050; zapéká xBake, rozhodne zkouška celého `complex_7`); pořadí převzetí z Arény **(a) zbraně, střelba, zoom a výbuchy → zvuk → tvorové** (D-051).
 
@@ -53,6 +54,12 @@ Podrobně: `docs/STATE.md`, dluhy a pořadí `docs/sesny/START_SVOD.md`, rozhodn
 
 - [x] atlas ploch a soubor textury světla (N-112, D-055, `atlas.js`, `lightmap.js`, T1e; regrese 1 000 kontrol, 0 selhalo)
 
+**Hotovo 5. 12. v noci (main 04, znění 13):**
+- [x] okolní světlo zlatého vzorku × π a N-105 proveden: lampy 30 cd, `l_start` 6 cd u dveří, chodba a laboratoř 8 cd; xView `AmbientLight` síla 1 (D-060)
+- [x] pravidlo validátoru `level.openFace` (D-062); jediný nález `house_1` sešny B
+- [x] zvukové události Z-2 ke zkoušce: zkušební druh `sounds`, `sound.js` se vzorci banky Arény, validátor `check-sound.js`, `plasma.fire` a `step.stone` ve zlatém vzorku, T1h 47 (N-202, D-061)
+- [x] dodatky znění 13 pro A (`AMBIENT_PI = false`, A-6 zvuk za běhu) a B (oprava `house_1`, předvolby × π, B-1 banka Arény jako balík)
+
 **Hotovo 5. 12. (main 04, znění 12):**
 - [x] N-301 rozhodnut po částech (D-059): `project.json` a `.std/` v základu, C3 opraven ve `store.js` (T4 47), `docs/MAP.md`, oddíl Standardy v `CLAUDE.md`, výjimky E5 a F4; sešně A G4, D4, D2, B2 (dodatek znění 12); F2, F3 a licence čekají
 
@@ -67,7 +74,7 @@ Podrobně: `docs/STATE.md`, dluhy a pořadí `docs/sesny/START_SVOD.md`, rozhodn
 
 **Nálezy pro sešnu B ze sloučení nanečisto (25. 11. večer):** B-T5 a B-T10 končí `finish();` bez `process.exit(...)`, jejich selhání skupina nepozná; mez 60 s u zapečení `house_1` je v sandboxu těsná (43,8 až 82,4 s).
 
-**Další na řadě:** až sešna A dožene znění 6 až 11: zvuk z Arény (Z-2, D-051), svítivosti zlatého vzorku (N-105) → `rig.noSpeed` (N-103) → zmrazit pole N-006 (D-030) → zkoušky Shellu → xBench (strop 22,5 až 25,2 ms) → `REQUIREMENTS.md` a `05_PARITA_2003.md` → úprava skillu `xengine` po sloučení.
+**Další na řadě:** čeká na sešny: A sloučí znění 13 a přepne `AMBIENT_PI` na `false`, potom zbraně (A3.1) a zvuk za běhu (A-6); B opraví `level.openFace` v generátoru domu (`house_1`), předvolby okolního světla × π a převede banku Arény (B-1). Svodná potom: zmrazit zkušební zbraně a zvuky po zkouškách → `rig.noSpeed` (N-103) → zmrazit pole N-006 (D-030) → zkoušky Shellu → xBench (strop 22,5 až 25,2 ms) → `REQUIREMENTS.md` a `05_PARITA_2003.md` → úprava skillu `xengine` po sloučení.
 
 ## Sešna A (běh)
 

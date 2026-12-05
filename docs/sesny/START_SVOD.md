@@ -35,7 +35,8 @@ Hotovo: N-101 (`partMesh`, `partCollider`, `partTris` v `geom.js`, 23. 11. 2026)
 4d. **N-015, N-014, N-012: hotovo 25. 11. 2026 večer** (main 04, znění 11: D-056 xView a podlaží, D-057 PVS v základu, D-058 díly `lathe` a `rbox`; `formats.js` rozdělen na `schema.js` a `formats-weapon.js`). Zbývá: při sloučení doplnit oddíl „Rozhodnutí“ v souborech N-012, N-014, N-015 na větvi sešny B; ověřit, že sešna B importuje PVS ze základu a zapisuje díly `lathe` a `rbox` místo `.glb`, a že sešna A má zkoušku horní a dolní meze PVS.
 4a. **N-010: hotovo 25. 11. 2026** (D-052, `src/xspace/interact.js`, T1c). Zbývá: při sloučení ověřit, že sešna A vybírá interakci přes `interactionOf` a sešna B má kartotéku jako jeden prefab.
 5. **N-102: hotovo 24. 11. 2026** (`rigCompile`, `rigValues`, `rigFollow`, `rigSolve` v `rig.js`; `rigMatrices` je obálka). Zbývá: při sloučení ověřit, že sešna A v `src/world/entities.js` (`pose`) přešla na zkompilovanou kostru (dodatek znění 7 ve `START_A.md`).
-6. **N-105:** svítivosti a expozice zlatého vzorku; sešna A už na světlo po vrcholech přešla, čeká se na její čísla jasu po sloučení.
+6. **N-105: hotovo 5. 12. 2026** (D-060: okolní světlo zlatého vzorku × π, lampy 30 cd, `l_start` 6 cd u dveří, chodba a laboratoř 8 cd). Zbývá: po sloučení sešny A ověřit `AMBIENT_PI = false`; dokud A znění 13 nesloučí, skupina A na `main` (stará kopie kódu A bez dělení π) se zlatým vzorkem nesedí, platí sloučení nanečisto.
+6a. **N-202 zvukové události: zkušební formát v základu 5. 12. 2026** (D-061; `formats-sound.js`, `sound.js`, `check-sound.js`, `tools/golden/sounds.mjs`, T1h). Zbývá: po zkoušce A-6 a B-1 zmrazit. **D-062 `level.openFace`:** čeká na opravu generátoru domu u sešny B.
 7. **N-103:** varování `rig.noSpeed`, až sešna B doplní `speed`.
 8. **D-030:** po zkoušce textury a sítě na jednom kusu zmrazit jména polí N-006 do formátu.
 9. **D-032:** výsledek zkoušky terminálu v Chrome.
