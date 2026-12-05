@@ -1,10 +1,25 @@
 # Stav
 
-**Verze:** základ 2, znění 11 · 25. 11. 2026 večer · větev `zaklad-2` (shodná s `main`) · vlna 2 sloučená v polovině (D-048)
+**Verze:** základ 2, znění 12 · 5. 12. 2026 · větev `zaklad-2` (shodná s `main`) · vlna 2 sloučená v polovině (D-048)
 **Co se dělá a co čeká na koho:** `TODO.md` (D-038). Tady je stav základu, čísla a co je ověřené.
 **Další krok:** vlna 2, sešny A a B podle oddílu „vlna 2“ a dodatků nahoře v `docs/sesny/START_A.md` a `START_B.md`.
 
 Základ 2 = znění 2 základu 1 + sloučená vlna 1 (sešna A `230b3ee`, sešna B `754f46d`) + zkouška A × B + rozhodnuté návrhy a rozpory (D-029 až D-034) + rozpočty podle tří běhů xBench 0.2.
+
+## Znění 12 základu 2 (5. 12. 2026, svodná main 04): standardy STANDARDS (N-301, D-059)
+
+Ondřej 5. 12. 22:32: rozhodnout N-301 jako ostatní návrhy, sloučit `project.json` a `.std/`, oddíl Standardy v `CLAUDE.md`, licenci zatím neřešit. Větev `standardy` (`149976f`, audit sw-standardy 1.2.0) sloučená rychlým posunem.
+
+| Co | Kde | Ověřeno |
+|---|---|---|
+| `project.json` (etapa S2, profily, std 1.2.0, modely), `.std/` (deník `merge=union`, základna ráčny, výjimky E5 a F4 do 30. 6. 2027) | kořen | `std check`: S2 splněná, křivka 85 / 88 / 95 % (cíl 25 / 50 / 75), průměr 0,92 (před změnami 0,89), regrese žádné |
+| C3: `createStore(prefix, backend)` čte výchozí `localStorage` uvnitř `try` (v izolovaném iframu dřív výjimka a Shell nenaběhl); `null` = bez trvalého úložiště | `src/kernel/store.js` | T4 47 kontrol; nový případ „čtení localStorage hází“ se starým kódem selže, s novým projde |
+| B3: mapa souborů | `docs/MAP.md` (149 souborů, `std map`) | pokrytí mapy 74 → 100 % |
+| oddíl Standardy (začátek a konec sešny, ráčna před sloučením, deník do STANDARDS spojením řádků) | `CLAUDE.md` | — |
+| úkoly pro sešnu A: G4, D4, D2, B2 | `START_A.md` dodatek znění 12 | nálezy ověřené na `sesna-a` `57d00a0` |
+| regrese na `main` `49bcd77` | **1 052 kontrol, 0 selhalo**: základ 409, A 405 ve 26 sadách, B 201 v 7 sadách, A × B 37 | testy po skupinách 5. 12. 22:38 až 22:42 |
+
+Sloučení se sešnami: `git merge-tree` `main` × `sesna-a` `57d00a0` a × `sesna-b` `d053856` bez konfliktu (testy nanečisto neběžely). Odloženo: F2 a F3 (příští `?bench` na T460), licence H1 a I2 (Ondřej).
 
 ## Znění 11 základu 2 (25. 11. 2026 večer, svodná main 04): návrhy sešny B N-015, N-014, N-012
 
