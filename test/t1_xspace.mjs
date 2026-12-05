@@ -193,6 +193,10 @@ const MUTATIONS = [
   ['portal.door.cover', 'dveře, které jsou v klidové poloze otevřené (N-109: zakrytí v rest)', (p) => (P(p, 'door_hinged_01').rig.joints[0].rest = 90)],
   ['portal.narrow', 'průchozí portál užší než postava (N-008)', (p) => (L(p).portals[0].quad[1][0] = L(p).portals[0].quad[2][0] = 3.2)],
   ['level.cellOverlap', 'překryv buněk', (p) => (L(p).cells[1].bounds.max[2] = 1)],
+  ['level.openFace', 'buňky se dotýkají stěnou a portál pokryje jen její část', (p) => {
+    L(p).cells.push({ id: 'c_open', bounds: { min: [6, 0, 0], max: [8, 3, 6] } });
+    L(p).portals.push({ id: 'p_open', a: 'c_start', b: 'c_open', quad: [[6, 0, 2.5], [6, 0, 3.5], [6, 2.1, 3.5], [6, 2.1, 2.5]] });
+  }],
   ['level.unreachable', 'buňka bez portálu', (p) => L(p).portals.splice(1, 1)],
   ['level.dupe', 'dvě entity se stejným id', (p) => (L(p).entities[5].id = L(p).entities[4].id)],
   ['spawn.player', 'dvě výchozí místa hráče', (p) => (L(p).spawns[1].kind = 'player')],

@@ -72,6 +72,24 @@ function checkLevel(file, L, matIds, prefabById, externalPrefabs, c, mats = null
       if (!a || !b || !isVec(a.min, 3) || !isVec(a.max, 3) || !isVec(b.min, 3) || !isVec(b.max, 3)) continue;
       const over = [0, 1, 2].every((k) => Math.min(a.max[k], b.max[k]) - Math.max(a.min[k], b.min[k]) > 1e-6);
       if (over) c.err('level.cellOverlap', `${file}.cells[${j}]`, `buňky „${cells[i].id}“ a „${cells[j].id}“ se překrývají`);
+      // dotyk stěnou bez portálu: přes otevřenou stěnu je vidět i projít, ale graf portálů o ní neví a engine druhou
+      // buňku nekreslí (PVS, N-014); chytila to kontrola nadmnožiny v T1f na nádvoří house_1 (5. 12. 2026)
+      if (!over) {
+        for (let k = 0; k < 3; k++) {
+          if (Math.abs(a.max[k] - b.min[k]) > 1e-6 && Math.abs(b.max[k] - a.min[k]) > 1e-6) continue;
+          const [u, v] = [0, 1, 2].filter((x) => x !== k);
+          const face = (Math.min(a.max[u], b.max[u]) - Math.max(a.min[u], b.min[u])) * (Math.min(a.max[v], b.max[v]) - Math.max(a.min[v], b.min[v]));
+          if (!(face > 1e-6) || Math.min(a.max[u], b.max[u]) - Math.max(a.min[u], b.min[u]) <= 1e-6) continue;
+          let open = 0;
+          for (const p of L.portals || []) {
+            if (!Array.isArray(p?.quad) || !((p.a === cells[i].id && p.b === cells[j].id) || (p.a === cells[j].id && p.b === cells[i].id))) continue;
+            const lo = [0, 1, 2].map((x) => Math.min(...p.quad.map((q) => q[x])));
+            const hi = [0, 1, 2].map((x) => Math.max(...p.quad.map((q) => q[x])));
+            open += (hi[u] - lo[u]) * (hi[v] - lo[v]);
+          }
+          if (open < face - 1e-3) c.err('level.openFace', `${file}.cells[${j}]`, `buňky „${cells[i].id}“ a „${cells[j].id}“ se dotýkají stěnou ${+face.toFixed(2)} m² a portály mezi nimi pokrývají ${+open.toFixed(2)} m²: otevřenou stěnu zakryj portálem, nebo mezi buňky dej zeď`);
+        }
+      }
     }
   }
 

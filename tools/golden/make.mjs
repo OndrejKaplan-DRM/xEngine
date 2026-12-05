@@ -213,7 +213,7 @@ const prefabs = [
     { nodes: [{ id: 'mount' }] },
     [cyl('mount', [0, -0.02, 0], 0.06, 0.04, 'y', 'metal_dark'), box('mount', [-0.01, -0.3, -0.01], [0.01, -0.04, 0.01], 'metal_dark'), cyl('mount', [0, -0.34, 0], 0.18, 0.08, 'y', 'metal_dark'), cyl('mount', [0, -0.385, 0], 0.12, 0.01, 'y', 'light_panel')],
     {
-      components: { light: { type: 'point', color: [1, 0.92, 0.8], intensity: 20, range: 12, node: 'mount', cast: false, style: 'steady', on: false } }, // N-105: 60 → 20 cd
+      components: { light: { type: 'point', color: [1, 0.92, 0.8], intensity: 30, range: 12, node: 'mount', cast: false, style: 'steady', on: false } }, // N-105: 60 → 30 cd
       inputs: ['turnOn', 'turnOff', 'toggle', 'setLevel'],
       outputs: ['on', 'off'],
     }),
@@ -413,15 +413,19 @@ const WARM = [1, 0.9, 0.75];
 const COOL = [0.85, 0.93, 1];
 const lights = [
   // svítivost v kandelách; žárovka 60 W má zhruba 64 cd (viz docs/02_KONTRAKTY.md, světlo)
-  // N-105 (D-060): žádné pevné světlo tam, kde visí lampa (dřív l_start, l_hall_1, l_hall_4 v místě lamp e_lamp_*):
-  // start je po zhasnutí tmavý, rozsvítí ho vypínač; chodba a laboratoř ubrané, aby bílá omítka nebyla na horní mezi.
+  // N-105 (D-060): pevné světlo startu už nesvítí z místa lampy (dřív [3, 2.7, 3] a 12 cd), je to slabé světlo u dveří;
+  // lampy 30 cd místo 60; chodba a laboratoř ubrané, aby bílá omítka nebyla na horní mezi. V hale lampy visí u pevných
+  // světel záměrně (velký prostor, lampy přidávají).
+  light('l_start', 'c_start', [2.5, 2.7, 1.2], WARM, 6, 9),
   light('l_corr_1', 'c_corr', [3, 2.7, -2.5], WARM, 8, 8),
   light('l_corr_2', 'c_corr', [3, 2.7, -6.5], WARM, 8, 8),
   light('l_store', 'c_store', [-1, 2.7, -4.2], WARM, 10, 8),
   light('l_lab_1', 'c_lab', [6.5, 2.8, -5.2], COOL, 8, 9),
   light('l_lab_2', 'c_lab', [10, 2.8, -5.2], COOL, 8, 9),
+  light('l_hall_1', 'c_hall', [-1, 5.5, -13], COOL, 140, 18),
   light('l_hall_2', 'c_hall', [8, 5.5, -13], COOL, 140, 18),
   light('l_hall_3', 'c_hall', [-1, 5.5, -23], COOL, 140, 18),
+  light('l_hall_4', 'c_hall', [8, 5.5, -23], COOL, 140, 18),
 ];
 
 const level = {
