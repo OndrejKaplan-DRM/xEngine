@@ -127,10 +127,10 @@
 | větve | základ na konci dne 1 | `1f2e623` (znění 11) | git | 5/5 |
 | větve | větev `standardy` | `149976f` (5. 12. 20:38) | git | 5/5 |
 | větve | základ po N-301 | `4db993b` (znění 12, pushnuto) | git | 5/5 |
-| větve | `main` teď (lokálně, před pushem) | `293cdc9` + STATE znění 13 | git | 5/5 |
+| větve | `main` = `zaklad-2` = `integrace-1` na konci | pushnuté 5. 12. po 23:35 (`d7fe46c` znění 13, `f742ef5` předávka, poslední commit je oprava předávky); hlavu ukáže `git ls-remote` | git | 5/5 |
 | větve | sešna A | `57d00a0` (27. 11.; „Stav: znění 11, N-014 (test:a 510, npm test 408, test:axb 37)“) | `git ls-remote` 23:12 | 5/5 |
 | větve | sešna B | `d053856` (25. 11.; B_STAV kroky 27 a 28) | `git ls-remote` 23:12 | 5/5 |
-| větve | worktree nanečisto | `/home/claude/wt_m`, větev `jas-zkouska` = `59937c3` (`80b881c` + A + B + `AMBIENT_PI = false`); **nepushovat** | git | 5/5 |
+| větve | worktree nanečisto | `/home/claude/wt_m`, větev `jas-zkouska` = `59937c3` (`80b881c` + A + B + `AMBIENT_PI = false`); nikdy nepushnuto, na konci sešny smazáno | git | 5/5 |
 | čísla | stav 16:25 | `npm test` 357 / 0; B: 373 prefabů, `house_1` 89 buněk, 1 099 entit, `kit_home` 147 kusů | přepis | 5/5 |
 | čísla | regrese `main` `00cee81` (25. 11.) | 1 051 / 0 (základ 408, A 405 / 26 sad, B 201 / 7, A × B 37) | dok. STATE 11 | 5/5 |
 | čísla | nanečisto 25. 11. | základ 411, A 430 / 29, A × B 50, B 296 / 10 s 1 selháním (B-T5 `house_1` 82,4 s, 180 072 vzorků) | dok. | 5/5 |
@@ -200,12 +200,12 @@
 - Makra (#…) v sešně nepoužil.
 
 ## 11. Výstupy a kde jsou
-- **Repo xEngine, `main` = `zaklad-2` = `integrace-1` = `d7fe46c`** (pushnuto 5. 12. 23:35) plus commit s touto předávkou a koncem deníku.
+- **Repo xEngine, `main` = `zaklad-2` = `integrace-1`:** `d7fe46c` (znění 13, pushnuto 5. 12. 23:35), potom `f742ef5` (předávka, konec deníku standardů) a oprava předávky; STANDARDS `1dc900b` (deník, `global.md`) a `2d3824a` (lekce o řetězu testů).
 - Dokumenty: `docs/STATE.md` (znění 11, 12, 13), `docs/DECISIONS.md` (D-056 až D-062), `docs/navrhy/N-202-zvukove-udalosti.md` (nový), `N-105-xlab-je-presviceny.md` (proveden), `N-301-standardy.md` (rozhodnutí), `docs/navrhy/README.md`, `docs/02_KONTRAKTY.md` (openFace, oddíl Zkušební: zvukové události), `docs/01_ARCHITEKTURA.md` (moduly zvuku, T1b až T1h), `docs/06_ROZPOCTY.md` (PVS), `docs/sesny/START_A.md` a `START_B.md` (dodatky 11, 12, 13), `docs/sesny/START_SVOD.md` (body 4d, 4e, 6, 6a), `TODO.md`, `CLAUDE.md` (oddíl Standardy), `project.json`, `.std/`, `docs/MAP.md`.
 - Kód: `src/xspace/pvs.js`, `solids.js`, `schema.js`, `formats-weapon.js`, `formats-sound.js`, `sound.js`, `check-sound.js`, `load.js`, `validate.js`, `formats.js`, `index.js`, `src/kernel/store.js`, `tools/xview/main.js`, `tools/golden/make.mjs`, `tools/golden/sounds.mjs`, `packs/golden` (vč. `sounds.json`, `sounds/*.wav`); testy `t1f_pvs.mjs`, `t1g_solids.mjs`, `t1h_sound.mjs`, `t1_xspace.mjs`, `t2_xview.cjs`, `t4_shell_nastaveni.mjs`.
 - Předávka: `docs/sesny/predavky/main04_predavka_2026-12-05.md` (doslovná kopie tohoto textu) a soubor poslaný do chatu.
 - STANDARDS: `denik/podnety/xengine.md`, `denik/journal/xengine.jsonl`, `denik/global.md` (push na konci sešny).
-- **Jen v kontejneru – po sešně ztraceno:** worktree `/home/claude/wt_m` (větev `jas-zkouska`, nepushovat; před koncem smazat), skripty `/home/claude/scr/*` (`jas.cjs` měření jasu, `variant.py` varianty světla, `run_groups.sh` / `run_groups2.sh`, `openface.mjs`, `leak.mjs`, `iso_shot.cjs`, `floor_shot.cjs`, `cmp_lathe.mjs`), snímky `/home/claude/out/` (`jas_pred_*`, `jas_E1..E8_*`, `house_montage.png`, `a12_cmp.png`), logy `/home/claude/log/`. Čísla z nich jsou přepsaná v `STATE.md`, D-060 a v této předávce.
+- **Jen v kontejneru – po sešně ztraceno:** skripty `/home/claude/scr/*` (`jas.cjs` měření jasu, `variant.py` varianty světla, `run_groups.sh` / `run_groups2.sh`, `openface.mjs`, `leak.mjs`, `iso_shot.cjs`, `floor_shot.cjs`, `cmp_lathe.mjs`), snímky `/home/claude/out/` (`jas_pred_*`, `jas_E1..E8_*`, `house_montage.png`, `a12_cmp.png`), logy `/home/claude/log/`. Worktree `/home/claude/wt_m` (větev `jas-zkouska`) je smazaný. Čísla z nich jsou přepsaná v `STATE.md`, D-060 a v této předávce.
 
 ## 12. Ověřeno / neověřeno
 - **Ověřeno:** základ na `main` 457 / 0 (z16); nanečisto A 510 / 0 s novým světlem (z15); `xspace-check packs/golden --strict` 0 / 0; T1h vzorce proti `bank.js` (rozdíl 0); C3 test selže se starým `store.js`; T1f nadmnožina na datech B (selže jen `house_1`, příčina známá); `std check --ratchet` bez regrese; push ověřen `git ls-remote`.
