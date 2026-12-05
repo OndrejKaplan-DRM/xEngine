@@ -5,7 +5,7 @@
   "title": "xLab: zkušební komora",
   "profile": "real",
   "env": {
-    "ambient": [0.06, 0.065, 0.08],
+    "ambient": [0.1885, 0.2042, 0.2513],
     "exposure": 0.6,
     "fog": { "color": [0.02, 0.02, 0.03], "density": 0.004 }
   },
@@ -233,16 +233,13 @@
     { "id": "e_lamp_hall_b", "prefab": "lamp_ceiling_01", "cell": "c_hall", "pos": [8, 6, -23], "rot": [0, 0, 0] }
   ],
   "lights": [
-    { "id": "l_start", "cell": "c_start", "type": "point", "pos": [3, 2.7, 3], "color": [1, 0.9, 0.75], "intensity": 12, "range": 9, "cast": true },
-    { "id": "l_corr_1", "cell": "c_corr", "type": "point", "pos": [3, 2.7, -2.5], "color": [1, 0.9, 0.75], "intensity": 20, "range": 8, "cast": true },
-    { "id": "l_corr_2", "cell": "c_corr", "type": "point", "pos": [3, 2.7, -6.5], "color": [1, 0.9, 0.75], "intensity": 20, "range": 8, "cast": true },
+    { "id": "l_corr_1", "cell": "c_corr", "type": "point", "pos": [3, 2.7, -2.5], "color": [1, 0.9, 0.75], "intensity": 8, "range": 8, "cast": true },
+    { "id": "l_corr_2", "cell": "c_corr", "type": "point", "pos": [3, 2.7, -6.5], "color": [1, 0.9, 0.75], "intensity": 8, "range": 8, "cast": true },
     { "id": "l_store", "cell": "c_store", "type": "point", "pos": [-1, 2.7, -4.2], "color": [1, 0.9, 0.75], "intensity": 10, "range": 8, "cast": true },
-    { "id": "l_lab_1", "cell": "c_lab", "type": "point", "pos": [6.5, 2.8, -5.2], "color": [0.85, 0.93, 1], "intensity": 30, "range": 9, "cast": true },
-    { "id": "l_lab_2", "cell": "c_lab", "type": "point", "pos": [10, 2.8, -5.2], "color": [0.85, 0.93, 1], "intensity": 30, "range": 9, "cast": true },
-    { "id": "l_hall_1", "cell": "c_hall", "type": "point", "pos": [-1, 5.5, -13], "color": [0.85, 0.93, 1], "intensity": 140, "range": 18, "cast": true },
+    { "id": "l_lab_1", "cell": "c_lab", "type": "point", "pos": [6.5, 2.8, -5.2], "color": [0.85, 0.93, 1], "intensity": 8, "range": 9, "cast": true },
+    { "id": "l_lab_2", "cell": "c_lab", "type": "point", "pos": [10, 2.8, -5.2], "color": [0.85, 0.93, 1], "intensity": 8, "range": 9, "cast": true },
     { "id": "l_hall_2", "cell": "c_hall", "type": "point", "pos": [8, 5.5, -13], "color": [0.85, 0.93, 1], "intensity": 140, "range": 18, "cast": true },
-    { "id": "l_hall_3", "cell": "c_hall", "type": "point", "pos": [-1, 5.5, -23], "color": [0.85, 0.93, 1], "intensity": 140, "range": 18, "cast": true },
-    { "id": "l_hall_4", "cell": "c_hall", "type": "point", "pos": [8, 5.5, -23], "color": [0.85, 0.93, 1], "intensity": 140, "range": 18, "cast": true }
+    { "id": "l_hall_3", "cell": "c_hall", "type": "point", "pos": [-1, 5.5, -23], "color": [0.85, 0.93, 1], "intensity": 140, "range": 18, "cast": true }
   ],
   "triggers": [
     {

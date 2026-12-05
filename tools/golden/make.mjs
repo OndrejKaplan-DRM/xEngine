@@ -213,7 +213,7 @@ const prefabs = [
     { nodes: [{ id: 'mount' }] },
     [cyl('mount', [0, -0.02, 0], 0.06, 0.04, 'y', 'metal_dark'), box('mount', [-0.01, -0.3, -0.01], [0.01, -0.04, 0.01], 'metal_dark'), cyl('mount', [0, -0.34, 0], 0.18, 0.08, 'y', 'metal_dark'), cyl('mount', [0, -0.385, 0], 0.12, 0.01, 'y', 'light_panel')],
     {
-      components: { light: { type: 'point', color: [1, 0.92, 0.8], intensity: 60, range: 12, node: 'mount', cast: false, style: 'steady', on: false } },
+      components: { light: { type: 'point', color: [1, 0.92, 0.8], intensity: 20, range: 12, node: 'mount', cast: false, style: 'steady', on: false } }, // N-105: 60 → 20 cd
       inputs: ['turnOn', 'turnOff', 'toggle', 'setLevel'],
       outputs: ['on', 'off'],
     }),
@@ -413,16 +413,15 @@ const WARM = [1, 0.9, 0.75];
 const COOL = [0.85, 0.93, 1];
 const lights = [
   // svítivost v kandelách; žárovka 60 W má zhruba 64 cd (viz docs/02_KONTRAKTY.md, světlo)
-  light('l_start', 'c_start', [3, 2.7, 3], WARM, 12, 9),
-  light('l_corr_1', 'c_corr', [3, 2.7, -2.5], WARM, 20, 8),
-  light('l_corr_2', 'c_corr', [3, 2.7, -6.5], WARM, 20, 8),
+  // N-105 (D-060): žádné pevné světlo tam, kde visí lampa (dřív l_start, l_hall_1, l_hall_4 v místě lamp e_lamp_*):
+  // start je po zhasnutí tmavý, rozsvítí ho vypínač; chodba a laboratoř ubrané, aby bílá omítka nebyla na horní mezi.
+  light('l_corr_1', 'c_corr', [3, 2.7, -2.5], WARM, 8, 8),
+  light('l_corr_2', 'c_corr', [3, 2.7, -6.5], WARM, 8, 8),
   light('l_store', 'c_store', [-1, 2.7, -4.2], WARM, 10, 8),
-  light('l_lab_1', 'c_lab', [6.5, 2.8, -5.2], COOL, 30, 9),
-  light('l_lab_2', 'c_lab', [10, 2.8, -5.2], COOL, 30, 9),
-  light('l_hall_1', 'c_hall', [-1, 5.5, -13], COOL, 140, 18),
+  light('l_lab_1', 'c_lab', [6.5, 2.8, -5.2], COOL, 8, 9),
+  light('l_lab_2', 'c_lab', [10, 2.8, -5.2], COOL, 8, 9),
   light('l_hall_2', 'c_hall', [8, 5.5, -13], COOL, 140, 18),
   light('l_hall_3', 'c_hall', [-1, 5.5, -23], COOL, 140, 18),
-  light('l_hall_4', 'c_hall', [8, 5.5, -23], COOL, 140, 18),
 ];
 
 const level = {
@@ -431,7 +430,8 @@ const level = {
   id: 'xlab',
   title: 'xLab: zkušební komora',
   profile: 'real',
-  env: { ambient: [0.06, 0.065, 0.08], exposure: 0.6, fog: { color: [0.02, 0.02, 0.03], density: 0.004 } },
+  // okolní osvětlení E (D-049): dřívější 0.06, 0.065, 0.08 × π, běh ho dělí π
+  env: { ambient: [0.1885, 0.2042, 0.2513], exposure: 0.6, fog: { color: [0.02, 0.02, 0.03], density: 0.004 } },
   cells,
   portals,
   brushes,

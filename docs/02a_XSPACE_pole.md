@@ -137,7 +137,7 @@ Generováno z `src/xspace/formats.js` příkazem `npm run doc`. Neupravovat ruč
 | `title` | ano | text | název |
 | `profile` | ano | `arena` · `real` | výchozí mutace enginu: arena = svižná, real = klidná a přesná |
 | `env` |  | objekt | prostředí |
-| `env.ambient` | ano | [r, g, b] 0–1 | okolní světlo |
+| `env.ambient` | ano | [r, g, b] 0–1 | okolní osvětlení E (D-049): jas = barva materiálu / π × (E × přístupnost + ostatní světla) |
 | `env.exposure` |  | číslo 0.01 až 100 | expozice před převodem do rozsahu displeje; výchozí 1 |
 | `env.fog` |  | objekt | mlha |
 | `env.fog.color` | ano | [r, g, b] 0–1 | barva mlhy |
@@ -154,7 +154,7 @@ Generováno z `src/xspace/formats.js` příkazem `npm run doc`. Neupravovat ruč
 | `cells[].bounds.min` | ano | [x, y, z] | nejmenší roh [x, y, z] v metrech |
 | `cells[].bounds.max` | ano | [x, y, z] | největší roh [x, y, z] v metrech |
 | `cells[].zone` |  | text | akustické schéma |
-| `cells[].ambient` |  | [r, g, b] 0–1 | okolní světlo buňky; jinak se bere z env |
+| `cells[].ambient` |  | [r, g, b] 0–1 | okolní osvětlení E buňky (D-049); jinak se bere z env |
 | `cells[].isolated` |  | ano/ne | buňka záměrně není spojená portálem (tajná místnost, teleport) |
 | `portals` |  | pole: objekt | portály: otvory mezi buňkami |
 | `portals[].id` | ano | id | id portálu, předpona p_ |

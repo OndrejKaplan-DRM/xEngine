@@ -360,7 +360,7 @@ export const FORMATS = {
       profile: R(en(PROFILES, 'výchozí mutace enginu: arena = svižná, real = klidná a přesná')),
       env: obj(
         {
-          ambient: R(color('okolní světlo')),
+          ambient: R(color('okolní osvětlení E (D-049): jas = barva materiálu / π × (E × přístupnost + ostatní světla)')),
           exposure: num('expozice před převodem do rozsahu displeje; výchozí 1', { min: 0.01, max: 100 }),
           fog: obj({ color: R(color('barva mlhy')), density: R(num('hustota', { min: 0, max: 1 })) }, 'mlha'),
           sky: str('id oblohy'),
@@ -375,7 +375,7 @@ export const FORMATS = {
             name: str('název pro mapu a vývojářské nástroje'),
             bounds: R(bounds('vnitřní objem buňky (vzduch), osově zarovnaný kvádr')),
             zone: str('akustické schéma'),
-            ambient: color('okolní světlo buňky; jinak se bere z env'),
+            ambient: color('okolní osvětlení E buňky (D-049); jinak se bere z env'),
             isolated: bool('buňka záměrně není spojená portálem (tajná místnost, teleport)'),
           }),
           'buňky: místnosti a úseky, základ viditelnosti, zvuku a rozpočtů',

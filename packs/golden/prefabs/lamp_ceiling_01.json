@@ -17,7 +17,7 @@
     { "node": "mount", "shape": "cyl", "center": [0, -0.385, 0], "radius": 0.12, "height": 0.01, "axis": "y", "mat": "light_panel" }
   ],
   "components": {
-    "light": { "type": "point", "color": [1, 0.92, 0.8], "intensity": 60, "range": 12, "node": "mount", "cast": false, "style": "steady", "on": false }
+    "light": { "type": "point", "color": [1, 0.92, 0.8], "intensity": 20, "range": 12, "node": "mount", "cast": false, "style": "steady", "on": false }
   },
   "inputs": ["turnOn", "turnOff", "toggle", "setLevel"],
   "outputs": ["on", "off"],

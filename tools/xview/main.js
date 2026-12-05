@@ -119,7 +119,8 @@ for (const t of level.triggers || []) {
 }
 const hemi = new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.0);
 scene.add(hemi);
-const ambient = new THREE.AmbientLight(new THREE.Color(...level.env.ambient), Math.PI);
+// env.ambient je osvětlení E (D-049); AmbientLight v three.js ho dělí π stejně jako engine, proto síla 1
+const ambient = new THREE.AmbientLight(new THREE.Color(...level.env.ambient), 1);
 scene.add(ambient);
 for (const l of level.lights || []) {
   if (l.type !== 'point') continue;
