@@ -9,13 +9,15 @@ Jediný přehled napříč sešnami. Podrobnosti jsou jinde (odkazy u řádků);
 - Řádek = jedna věc, kdo, stav, kde je podrobně. Čísla jen změřená, s místem měření.
 - Čerstvý oddíl sešny je na její větvi, než se sloučí: `git show origin/sesna-a:TODO.md`, `git show origin/sesna-b:TODO.md`.
 
-**Základ:** `zaklad-2` = `main` = `integrace-1`, základ 2 znění 11 (25. 11. 2026 večer; vlna 2 sloučená v polovině). Hlavy sešen 25. 11. večer: `sesna-a` = `17b8176` (0:02; má základ ze znění 4), `sesna-b` = `e37524b` (znění 10 sloučené). Regrese na `main`: 1 051 kontrol, 0 selhalo; sloučení nanečisto se zněním 11 bez konfliktu, 1 selhání v B-T5 (čas zapečení `house_1`, ne základ) (`docs/STATE.md`).
+**Základ:** `zaklad-2` = `main` = `integrace-1`, základ 2 znění 12 (5. 12. 2026: standardy N-301, D-059; etapa S2 splněná). Hlavy sešen 5. 12.: `sesna-a` = `57d00a0` (27. 11.; znění 11 sloučené), `sesna-b` = `d053856` (25. 11.; znění 10 sloučené). Obě se zněním 12 nanečisto bez konfliktu (`git merge-tree`). Regrese na `main`: 1 051 kontrol, 0 selhalo (25. 11.); `npm test` 5. 12.: 409, 0 selhalo (`docs/STATE.md`).
 
 ## Čeká na Ondřeje
 
 | # | Co | Ptá se | Od | Podrobně |
 |---|---|---|---|---|
 | 1 | Další krok základu: a) okolní světlo zlatého vzorku × π a svítivosti N-105 (sešna A v 17:36 přešla na dělení π, D-049), b) zvuk z Arény (Z-2), c) předávka | svodná | 25. 11. večer | `docs/STATE.md` znění 11, `START_SVOD.md` body 6 a 4d |
+| 2 | Licence projektu (standard H1 a I2; STANDARDS má MIT) | svodná (N-301) | 5. 12. | `docs/navrhy/N-301-standardy.md`, D-059 |
+| 3 | Při příštím `?bench` na T460 poslat p95 času snímku, volání kreslení a trojúhelníky (atestace F2, F3) | svodná (N-301) | 5. 12. | D-059 |
 
 **Zodpovězeno 25. 11. 2026:** 17:00 svodné (main 04): další krok základu **návrhy sešny B** v pořadí N-015 → N-014 → rozdělit `formats.js` → N-012 (zvuk z Arény i N-105 počkají, až sešna A dožene znění 6 až 10); **zpráva pro sešnu A** připravená svodnou (sešna A stojí od 0:02); „vnitřní kompartmentizace“ prefabů = **obojí**, a) přihrádky a police i b) kresba dřeva (pro sešnu B); body 6/ až 8/ zadání **potvrzené beze změny**. 0:49 svodné: **velikost hry až 80 MB** (D-054, předtím 25 MB); další krok základu **(a) atlas ploch a soubor textury světla (N-112)**. 0:00 svodné: textura světla N-110 **(a) bod 5 cm** (D-050; zapéká xBake, rozhodne zkouška celého `complex_7`); pořadí převzetí z Arény **(a) zbraně, střelba, zoom a výbuchy → zvuk → tvorové** (D-051).
 
@@ -50,6 +52,9 @@ Podrobně: `docs/STATE.md`, dluhy a pořadí `docs/sesny/START_SVOD.md`, rozhodn
 - [x] zkušební formát zbraní a munice, události boje, plazmová puška ve zlatém vzorku (N-201, D-053, T1d; regrese 984 kontrol, 0 selhalo)
 
 - [x] atlas ploch a soubor textury světla (N-112, D-055, `atlas.js`, `lightmap.js`, T1e; regrese 1 000 kontrol, 0 selhalo)
+
+**Hotovo 5. 12. (main 04, znění 12):**
+- [x] N-301 rozhodnut po částech (D-059): `project.json` a `.std/` v základu, C3 opraven ve `store.js` (T4 47), `docs/MAP.md`, oddíl Standardy v `CLAUDE.md`, výjimky E5 a F4; sešně A G4, D4, D2, B2 (dodatek znění 12); F2, F3 a licence čekají
 
 **Hotovo 25. 11. večer (main 04, znění 11):**
 - [x] N-015 přehled xView u vysokého levelu a přepínač podlaží (D-056, xView 0.2, T2)

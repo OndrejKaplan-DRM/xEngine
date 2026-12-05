@@ -88,6 +88,12 @@ Tohle formát verze 1 vědomě neumí; kdo na to narazí, napíše návrh:
 | N-112 textura světla ve formátu a v xBake (A) | **přijat** 25. 11. 2026, zkušební: atlas ploch a soubor XLM1 v základu; zmrazí se po zkoušce celého `complex_7` (B zapeče, A přečte a změří) | D-050, D-055; `atlas.js`, `lightmap.js`, pole `baked.lightmap`, T1e |
 | N-201 zbraně, munice a události boje (svodná) | **přijat ke zkoušce** 25. 11. 2026: zkušební druhy `ammo` a `weapon`, plazmová puška ve zlatém vzorku; zmrazí se po zkoušce sešen A a B | D-051, D-053; `formats.js`, `weapon.js`, `check-weapon.js`, T1d |
 
+## Návrhy zvenku (řada 301+), rozhodnuto 5. 12. 2026 (svodná sešna main 04)
+
+| Návrh | Rozhodnutí | Kde |
+|---|---|---|
+| N-301 standardy STANDARDS (audit sw-standardy 1.2.0) | **přijat po částech**: do základu `project.json`, `.std/`, oprava C3 ve `store.js`, `docs/MAP.md`, oddíl Standardy v `CLAUDE.md`; sešně A G4, D4, D2 a B2; výjimky E5 a F4; F2, F3 a licence odloženy | D-059; `docs/navrhy/N-301-standardy.md` |
+
 ## Rozhodnuto ve vlně 2 (svodná sešna main 04, 25. 11. 2026)
 
 Návrhy N-012 až N-015 leží na větvi `sesna-b`; oddíl „Rozhodnutí“ v jejich souborech se doplní při sloučení.

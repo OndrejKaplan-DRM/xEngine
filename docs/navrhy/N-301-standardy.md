@@ -1,6 +1,6 @@
 # N-301: Standardy STANDARDS pro xEngine (audit sw-standardy)
 
-Sešna: mimo sešny (audit sw-standardy, Kristína, na Ondřejovo zadání 2026-12-05) · Datum: 2026-12-05 · Stav: otevřený
+Sešna: mimo sešny (audit sw-standardy, Kristína, na Ondřejovo zadání 2026-12-05) · Datum: 2026-12-05 · Stav: **přijat po částech (D-059, 5. 12. 2026)**
 
 Řada 301+ je pro návrhy zvenku (audit, nástroje mimo sešny), aby se nesrazila s A (101+), B (001+) a svodnou (201+).
 
@@ -40,4 +40,21 @@ základu ani sešen se nezapisovalo.
 - `std.py init --minimal`: pro repa s vlastníky oblastí mění jen `project.json` a `.std/`.
 
 ## Rozhodnutí
-(doplní svodná sešna)
+Svodná sešna main 04, 5. 12. 2026 (Ondřej: „Rozhodni ho jako ostatní návrhy … Licenci zatím neřeš“), D-059. Nálezy jsem
+ověřila v kódu `main` i na `sesna-a` `57d00a0` (A od auditu pokročila; G4, D4, D2 a E5 tam platí dál).
+
+| # | Rozhodnutí |
+|---|---|
+| 1 G4 | **Sešna A.** Kontrola WebGL 2 před `new THREE.WebGLRenderer` (na `sesna-a` `src/render/render.js:20`). Hlášku ukáže vlastním prvkem stránky (`src/app`); API Shellu pro jednu hlášku zatím nepřidávám. |
+| 2 D4 | **Sešna A.** `webglcontextlost` / `webglcontextrestored` podle návrhu; pozor na `render.js:429`, kde se při přepnutí vyhlazování záměrně ztrácí kontext starého plátna (`WEBGL_lose_context`): posluchač patří jen na aktuální plátno. |
+| 3 C3 | **Přijato a provedeno v základu:** `createStore(prefix, backend)`, výchozí `localStorage` se čte uvnitř `try`, `null` = bez trvalého úložiště. T4: nový případ (čtení `localStorage` hází) se starým kódem selže, s novým projde. |
+| 4 D2 | **Sešna A.** Test cyklu střídáním levelů (1 → 2 → 1 pětkrát; `renderer.info.memory` a počet těles v Rapieru zpátky na výchozí), výsledek `std attest D2`. |
+| 5 F2 | **Odloženo** do příštího `?bench` na T460 (Ondřej): běh z 25. 11. měl chybu měření (N-011, 30 snímků/s), neatestuji ho. Totéž F3 (volání a trojúhelníky na T460). |
+| 6 H1, I2 | **Odloženo**, licence čeká na Ondřeje. Brána H1 je proto na S2 jen částečně splněná. |
+| 7 B3 | **Přijato a provedeno:** `docs/MAP.md` (149 souborů), odkaz v tabulce `CLAUDE.md`; po každém sloučení vygenerovat znovu. |
+| 8 B2 | **Sešna A**, nízká priorita: `instantiate` v `src/world/entities.js` (na `sesna-a` 190 řádků) rozdělit při příští úpravě. |
+| 9 E5 | **Výjimka** do 30. 6. 2027 (plátno hry se ovládá zámkem kurzoru). |
+| navíc F4 | **Výjimka** do 30. 6. 2027: D-054 povoluje hru do 80 MB jako jeden HTML; kontrola F4 má mez 30 MB a meze z `project.json` nečte (podnět ve STANDARDS). |
+
+Deník: `project.json`, `.std/` a oddíl Standardy v `CLAUDE.md` jsou v základu. Deník se do STANDARDS přenáší
+**spojením řádků**, ne přepsáním, protože sešny A, B a svodná píšou každá na své větvi.
