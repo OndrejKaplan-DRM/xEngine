@@ -1,6 +1,6 @@
 # N-105: zlatý vzorek xLab je přesvícený
 
-Sešna: A · Datum: 2026-11-22 · Stav: přijatý, provede základ po převodu světla
+Sešna: A · Datum: 2026-11-22 · Stav: **proveden** 5. 12. 2026 (D-060)
 
 ## Co potřebuju
 
@@ -40,3 +40,5 @@ Zlatý vzorek (bajtová shoda v T1 se obnoví přegenerováním), referenční s
 ## Rozhodnutí
 
 **Přijato v zásadě** (svodná sešna, 22. 11. 2026, D-034). Přesvícení potvrzuje i zkouška A × B (bílý pohled v `complex_7`, světla sešny B vycházejí ze zlatého vzorku). Data teď neměním: engine přechází na světlo po vrcholech (první úkol vlny 2) a jas se musí ladit jednou, proti novému vykreslení. Potom varianta 3 z návrhu (zrušit dvojí osvětlení téhož místa, lampy 60 → 20 cd) a podle výsledku expozice. Sešna B do té doby drží své svítivosti.
+
+**Provedeno** 5. 12. 2026 (svodná main 04, D-060), varianta 3 s úpravou podle testů sešny A: lampa 60 → 30 cd (ne 20), pevné `l_start` přesunuté od lampy k dveřím a ztlumené (12 → 6 cd; úplné odebrání shodilo `a_18`, světlo startu dveřmi), chodba 20 → 8 cd, laboratoř 30 → 8 cd, hala a sklad beze změny (`a_26` chce halu bez lamp tmavší než polovinu), expozice 0,6. Zároveň okolní světlo × π podle D-049. Průměrný jas (před → po): start s lampou 169,5 → 128,4, chodba 169,6 → 121,0, laboratoř 210,2 → 162,3, hala 154,3 → 153,6.

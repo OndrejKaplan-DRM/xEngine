@@ -69,7 +69,7 @@ Tohle formát verze 1 vědomě neumí; kdo na to narazí, napíše návrh:
 | N-102 `rigMatrices` bez alokací | **proveden** 24. 11. 2026 (`rigCompile`, `rigValues`, `rigFollow`, `rigSolve`) | D-034 |
 | N-103 výchozí rychlost kloubu | přijaty body 1 a 2, varování odloženo | `JOINT_TRAVEL_SECONDS`, kontrakty |
 | N-104 dosah interakce | přijat | kontrakty |
-| N-105 přesvícený xLab | přijat, provede se po převodu světla | D-034 |
+| N-105 přesvícený xLab | přijat; **proveden** 5. 12. 2026 (lampy 30 cd, `l_start` u dveří 6 cd, chodba a laboratoř 8 cd, okolní světlo × π) | D-034, D-060; `tools/golden/make.mjs` |
 | N-106 plocha obrazovky | přijat | `screen.offset`, zlatý vzorek |
 | N-107 dveře musí zakrýt portál | přijat s úpravou | kontrakty; pravidlo validátoru `portal.door.cover` provedeno 24. 11. 2026 (`src/xspace/cover.js`, D-036) |
 | N-108 švy a hrubost mřížky světla | přijata varianta (a) a vynechání schovaných ploch; provedeno 24. 11. 2026. Doplněk sešny A (pole `env.lightCell`) zamítnut 24. 11. 2026 | D-037, D-043; `brushLightMesh` znění 2, `brushHiddenFaces`, `levelLightMeshes`; test švů sešny A hlásí 0 bodů, varianta (b) není potřeba |
@@ -87,6 +87,7 @@ Tohle formát verze 1 vědomě neumí; kdo na to narazí, napíše návrh:
 | N-111 soubory balíku ve hře (A) | přijat, body 1 až 4 provedeny; kontrola uzlu v `.glb` a strop velikosti odloženy | D-046; `read-pack.mjs`, `build.mjs`, `load.js` (`materialFrom`), validátor `ref.asset` pro textury, T1 |
 | N-112 textura světla ve formátu a v xBake (A) | **přijat** 25. 11. 2026, zkušební: atlas ploch a soubor XLM1 v základu; zmrazí se po zkoušce celého `complex_7` (B zapeče, A přečte a změří) | D-050, D-055; `atlas.js`, `lightmap.js`, pole `baked.lightmap`, T1e |
 | N-201 zbraně, munice a události boje (svodná) | **přijat ke zkoušce** 25. 11. 2026: zkušební druhy `ammo` a `weapon`, plazmová puška ve zlatém vzorku; zmrazí se po zkoušce sešen A a B | D-051, D-053; `formats.js`, `weapon.js`, `check-weapon.js`, T1d |
+| N-202 zvukové události (svodná, Z-2) | **přijat ke zkoušce** 5. 12. 2026: zkušební druh `sounds`, vzorce banky Arény v `sound.js`, výstřel plazmy a krok po kameni ve zlatém vzorku; zmrazí se po zkoušce sešen A (A-6, zvuk za běhu) a B (B-1, banka Arény jako balík) | D-061; `formats-sound.js`, `sound.js`, `check-sound.js`, `tools/golden/sounds.mjs`, T1h |
 
 ## Návrhy zvenku (řada 301+), rozhodnuto 5. 12. 2026 (svodná sešna main 04)
 

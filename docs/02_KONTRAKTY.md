@@ -107,6 +107,7 @@ snapshot()  restore(data)
 - **Portál jen pro pohled** (okno) má `passable: false`: počítá se do viditelnosti a zvuku, ne do dosažitelnosti a navigace (N-003).
 - Engine řadí viditelnou geometrii po plochách: plocha kvádru jde do buňky, do které míří. Pole `cell` kvádru rozhoduje jen u ploch, které nemíří do žádné buňky (ostění, práh, vnější strana) (N-107).
 - Každá buňka je portály dosažitelná z výchozího místa hráče, nebo má `isolated: true`.
+- **Stěna mezi buňkami je zavřená, nebo pokrytá portály** (D-062): dotýkají-li se dvě buňky stěnou, portály mezi nimi pokrývají celou společnou plochu, jinak mezi nimi stojí zeď. Otevřená stěna bez portálu je průhled, který PVS ani vykreslení po portálech nevidí (`level.openFace`).
 - **Kvádr** (`box`) a **klín** (`wedge`, pole `rise` říká, kterým směrem stoupá). Síť, kolizi a UV počítá výhradně `src/xspace/geom.js`. UV jsou krabicová projekce ve světových metrech; dělí se hodnotou `uvScale` materiálu.
 - `col: false` = bez kolize, `vis: false` = neviditelná zábrana.
 - Level má právě jedno výchozí místo hráče a to leží uvnitř buňky.
@@ -191,6 +192,16 @@ Pole jsou **zkušební**: po zkoušce na plazmové pušce zlatého vzorku se sm�
 - **Zásah:** entita s `components.health` ztrácí `hp`; každý zásah vyšle výstup `hit`, při `hp ≤ 0` výstup `destroyed` a entitu nahradí `breakInto`, nebo zmizí. Povrch pro částice a zvuk je `health.surface`, jinak povrch materiálu.
 - **Události boje:** `weapon:fired` `{ weapon, mode, pos, dir }`, `weapon:switched` `{ weapon }`, `combat:hit` `{ target, point, normal, damage, surface, weapon }` (`target` = id entity, `null` = svět), `combat:exploded` `{ pos, radius, damage, push, weapon }`, `combat:destroyed` `{ target, weapon }`, `combat:noise` `{ pos, radius }`. Deklarují se ve vlastnosti `events` systému, který je vysílá.
 - Náhoda rozptylu jen přes `rngNext` (pevný krok, jádro).
+
+### Zkušební: zvukové události (N-202, D-061)
+
+Pole jsou **zkušební** jako u zbraní: po zkoušce sešen A (A-6) a B (B-1) se smějí změnit bez zachování zpětné slučitelnosti. Podrobně `docs/navrhy/N-202-zvukove-udalosti.md`, pole `docs/02a_XSPACE_pole.md` (druh `sounds`).
+
+- Zvuky balíku jsou v souboru `sounds.json` (manifest `sounds`): `clips` (id → soubor), `events` (id → událost), `steps` (povrch materiálu → událost kroku), `categories` (přepis výchozích hodnot `SOUND_CATEGORIES`). Id má tvar `oblast.věc` (`plasma.fire`, `step.stone.2`), malá písmena, číslice, podtržítko.
+- **Každý klip je soubor v `assets`** manifestu (velikost, otisk, licence); `mergePacks` bere události, klipy a kroky i z balíků v `requires`, klip si pamatuje balík, ve kterém leží (`soundFrom`).
+- Na události odkazují `components.sound` prefabu (`loop`, `events` výstup → událost) a `sounds` režimu zbraně (`fire`, `charged`, `empty`).
+- **Výpočty jen ze `src/xspace/sound.js`:** hodnoty události doplněné z kategorie (`soundSettings`), vzdálená verze (`soundResolve`), útlum (`soundAttenuation`: do `ref` plně, dál `ref / (ref + rolloff · (d − ref))`, od 70 % dosahu lineárně do nuly, priorita ≥ 8 má dosah 1,6×), dolní propust `soundCutoff(d) = max(900, 20000 · e^(−d/45))` Hz, zisk a rychlost přehrání (`soundLevel`; pod −48 dB = `SOUND_LIMITS.cullDb` zisk 0: nehraje a nezabírá hlas), varianta z pytle bez opakování (`soundPick`), cooldown s dávkou (`soundCooldown`), krádež hlasu na úrovni události, kategorie a celku (`soundRoom`: nejnižší priorita → nejtišší → nejstarší; `SOUND_LIMITS.voices` 40 celkem).
+- Náhoda (`rnd`) jen z `rngNext` jádra, čas = čas simulace. Kategorie a vzorce jsou z banky Arény v2; běh smí přidat dozvuk podle objemu buňky (`send`) a ztlumení ambience (`duck`).
 
 ### Profily
 
