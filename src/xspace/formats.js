@@ -6,8 +6,10 @@
 
 import { id, str, num, int, bool, vec2, vec3, color, en, arr, obj, map, ref, konst, R } from './schema.js';
 import { weaponFormats } from './formats-weapon.js';
+import { soundFormats } from './formats-sound.js';
 
 export { WEAPON_MODES, RAMP_CURVES, PUSH_MASS, PICKUP_ITEMS } from './formats-weapon.js';
+export { SOUND_CATEGORIES, SOUND_LIMITS, SOUND_EXTS, SOUND_ID } from './formats-sound.js';
 
 export const XSPACE_VERSION = 1;
 
@@ -44,7 +46,7 @@ export const PLACE_MOUNTS = ['floor', 'wall', 'ceiling', 'top', 'opening'];
 export const JOINT_TRAVEL_SECONDS = { button: 0.06, switch: 0.1, lever: 0.25, drawer: 0.5, door: 1, valve: 3, other: 0.5 };
 export const SPAWN_KINDS = ['player', 'enemy', 'item'];
 /** Druhy souborů, jejichž pole jsou zkušební (N-201): po zkoušce na jednom kusu se smějí změnit. */
-export const EXPERIMENTAL_KINDS = ['ammo', 'weapon'];
+export const EXPERIMENTAL_KINDS = ['ammo', 'weapon', 'sounds'];
 /** Vestavěné cíle vstupů, které nejsou entitou levelu. */
 export const LEVEL_TARGETS = { '@level': ['checkpoint', 'complete', 'message'] };
 
@@ -310,6 +312,7 @@ export const FORMATS = {
       levels: arr(str('cesta'), 'soubory levelů'),
       ammo: str('cesta k souboru druhů munice (zkušební, N-201)'),
       weapons: arr(str('cesta'), 'soubory zbraní (zkušební, N-201)'),
+      sounds: str('cesta k souboru zvukových událostí (zkušební, N-202)'),
       assets: arr(
         obj({
           path: R(str('cesta k binárnímu souboru relativně k balíku')),
@@ -485,5 +488,6 @@ export const FORMATS = {
   ),
 
   ...weaponFormats({ head, source }),
+  ...soundFormats({ head, source }),
 
 };

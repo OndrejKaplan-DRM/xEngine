@@ -10,6 +10,7 @@ import { ID, isNum, isVec, collector, checkShape, dupes, boxOk } from './check.j
 import { checkPrefab } from './check-prefab.js';
 import { interactions, doorInteraction } from './interact.js';
 import { checkArsenal } from './check-weapon.js';
+import { checkSounds } from './check-sound.js';
 
 // ---- materiály -------------------------------------------------------------------------
 
@@ -340,6 +341,7 @@ export function validatePack(pack) {
   // bez načtených balíků z requires je neznámý prefab jen varování; se spojeným balíkem (complete) chyba
   const external = !pack.complete && Array.isArray(m?.requires) && m.requires.length > 0;
   const arsenal = checkArsenal(pack, prefabIds, external, c);
+  const sound = checkSounds(pack, assetPaths, external, c);
   const levelStats = [];
   for (const { file, data } of pack.levels || []) {
     const s = checkLevel(file, data, matIds, prefabById, external, c, pack.materials?.materials || null);
@@ -366,6 +368,7 @@ export function validatePack(pack) {
       assets: assetPaths.size,
       ammo: arsenal.ammoIds.size,
       weapons: arsenal.weaponIds.size,
+      soundEvents: sound.events.size,
       levels: levelStats,
     },
   };

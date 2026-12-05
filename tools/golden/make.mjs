@@ -3,9 +3,11 @@
 // Je to společná pravda obou sešen: sešna A ho načítá enginem, sešna B podle něj staví vlastní balíky.
 // Použití: node tools/golden/make.mjs [výstupní adresář]   (výchozí packs/golden)
 
+import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { goldenSounds } from './sounds.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const outDir = path.resolve(process.argv[2] || path.join(root, 'packs/golden'));
@@ -271,7 +273,7 @@ const weapons = [
     ammo: 'cells',
     view: { prefab: 'wpn_plasma_rifle_01', pos: V(0.22, -0.215, -0.48), rot: V(0, 180, 0), muzzle: V(0, 0.01, 0.38) },
     zoom: { fov: 45 },
-    primary: { kind: 'projectile', cooldown: 0.1, cost: 1, spread: 0.46, damage: 12, projectile: { speed: 45, life: 4 }, splash: { radius: 1, damage: 6 }, recoil: 0.12, noise: 30 },
+    primary: { kind: 'projectile', cooldown: 0.1, cost: 1, spread: 0.46, damage: 12, projectile: { speed: 45, life: 4 }, splash: { radius: 1, damage: 6 }, recoil: 0.12, noise: 30, sounds: { fire: 'plasma.fire' } },
     alt: {
       kind: 'projectile',
       cooldown: 0.5,
@@ -453,6 +455,8 @@ const level = {
 
 // ---- zápis -----------------------------------------------------------------------------
 
+const snd = goldenSounds(SRC); // N-202: zvukové události a syntetické klipy WAV
+
 const manifest = {
   xspace: 1,
   kind: 'pack',
@@ -465,12 +469,14 @@ const manifest = {
   levels: ['levels/xlab.json'],
   ammo: 'ammo.json',
   weapons: weapons.map((w) => `weapons/${w.id}.json`),
-  assets: [],
+  sounds: 'sounds.json',
+  assets: snd.files.map((f) => ({ path: f.path, bytes: f.bytes.length, sha256: createHash('sha256').update(f.bytes).digest('hex'), license: 'own', source: 'tools/golden/sounds.mjs', author: SRC.author })),
 };
 
 await mkdir(path.join(outDir, 'prefabs'), { recursive: true });
 await mkdir(path.join(outDir, 'levels'), { recursive: true });
 await mkdir(path.join(outDir, 'weapons'), { recursive: true });
+await mkdir(path.join(outDir, 'sounds'), { recursive: true });
 const write = (file, data) => writeFile(path.join(outDir, file), fmt(data) + '\n');
 await write('pack.json', manifest);
 await write('materials.json', materials);
@@ -478,4 +484,6 @@ for (const p of prefabs) await write(`prefabs/${p.id}.json`, p);
 await write('levels/xlab.json', level);
 await write('ammo.json', ammo);
 for (const w of weapons) await write(`weapons/${w.id}.json`, w);
-console.log(`${path.relative(root, outDir) || outDir}: ${prefabs.length} prefabů, ${brushes.length} kvádrů, ${entities.length} entit, ${lights.length} světel, ${weapons.length} zbraň`);
+await write('sounds.json', snd.sounds);
+for (const f of snd.files) await writeFile(path.join(outDir, f.path), f.bytes);
+console.log(`${path.relative(root, outDir) || outDir}: ${prefabs.length} prefabů, ${brushes.length} kvádrů, ${entities.length} entit, ${lights.length} světel, ${weapons.length} zbraň, ${Object.keys(snd.sounds.events).length} zvukové události`);

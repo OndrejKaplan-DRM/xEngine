@@ -16,7 +16,8 @@
     "projectile": { "speed": 45, "life": 4 },
     "splash": { "radius": 1, "damage": 6 },
     "recoil": 0.12,
-    "noise": 30
+    "noise": 30,
+    "sounds": { "fire": "plasma.fire" }
   },
   "alt": {
     "kind": "projectile",

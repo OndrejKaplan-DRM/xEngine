@@ -10,5 +10,63 @@
   "levels": ["levels/xlab.json"],
   "ammo": "ammo.json",
   "weapons": ["weapons/plasma_rifle_01.json"],
-  "assets": []
+  "sounds": "sounds.json",
+  "assets": [
+    {
+      "path": "sounds/plasma_fire_1.wav",
+      "bytes": 9746,
+      "sha256": "9b442bdeb86e4745c980ed26784ff34c50d3cea62f8d44c10ad634d3783630d7",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    },
+    {
+      "path": "sounds/plasma_fire_2.wav",
+      "bytes": 9746,
+      "sha256": "b4f19004bd1565b897d794868d43d9985ad478e3c1a33f9b7499f47c50feea75",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    },
+    {
+      "path": "sounds/plasma_fire_3.wav",
+      "bytes": 9746,
+      "sha256": "25b5c7ed301d256f658dc708922c2af66ad49d74bc3bf72cec50edc98b820eb7",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    },
+    {
+      "path": "sounds/step_stone_1.wav",
+      "bytes": 4896,
+      "sha256": "de91281ef494c7ecd0c46e5f96f7b0a09408edbf330f9b0e18d7a57d6912ae2a",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    },
+    {
+      "path": "sounds/step_stone_2.wav",
+      "bytes": 4896,
+      "sha256": "ca731fb2ed1042a778dab476ff040554157283e79b7674a90e0064b0fdcd1c0f",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    },
+    {
+      "path": "sounds/step_stone_3.wav",
+      "bytes": 4896,
+      "sha256": "96900b10db671fed10912ac18a1132c59d6a08ef5f76e1d626d908754f1963d7",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    },
+    {
+      "path": "sounds/step_stone_4.wav",
+      "bytes": 4896,
+      "sha256": "64db169e2a3843bf58c4df8b75786303bcd750b0db6adaba4d8f6368318ca621",
+      "license": "own",
+      "source": "tools/golden/sounds.mjs",
+      "author": "Kristína (Claude) pro Ondřeje Kaplana"
+    }
+  ]
 }

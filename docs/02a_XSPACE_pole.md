@@ -18,6 +18,7 @@ Generováno z `src/xspace/formats.js` příkazem `npm run doc`. Neupravovat ruč
 | `levels` |  | pole: text | soubory levelů |
 | `ammo` |  | text | cesta k souboru druhů munice (zkušební, N-201) |
 | `weapons` |  | pole: text | soubory zbraní (zkušební, N-201) |
+| `sounds` |  | text | cesta k souboru zvukových událostí (zkušební, N-202) |
 | `assets` |  | pole: objekt | binární soubory balíku s původem a otiskem |
 | `assets[].path` | ano | text | cesta k binárnímu souboru relativně k balíku |
 | `assets[].bytes` | ano | celé číslo 1 až ∞ | velikost v bajtech |
@@ -335,6 +336,52 @@ Generováno z `src/xspace/formats.js` příkazem `npm run doc`. Neupravovat ruč
 | `source.author` |  | text | autor nebo původní zdroj |
 | `source.url` |  | text | adresa zdroje, pokud asset pochází z webu |
 | `source.date` |  | text | datum vzniku nebo stažení, RRRR-MM-DD |
+
+## sounds: zvukové události balíku (sounds.json, zkušební, N-202)
+
+| Pole | Povinné | Typ | Význam |
+|---|---|---|---|
+| `xspace` | ano | vždy `1` | verze formátu xSpace |
+| `kind` | ano | vždy `"sounds"` | druh souboru |
+| `source` | ano | objekt | původ a licence |
+| `source.tool` | ano | text | nástroj, který soubor vyrobil (xforge, xsearcher, gen, designer, golden, rucne) |
+| `source.generator` |  | text | jméno generátoru nebo skriptu |
+| `source.params` |  | cokoli | parametry generátoru (pro opakovatelnost) |
+| `source.seed` |  | celé číslo | seed generátoru |
+| `source.license` | ano | `CC0-1.0` · `own` · `CC-BY-4.0` · `MIT` · `OFL-1.1` | licence |
+| `source.author` |  | text | autor nebo původní zdroj |
+| `source.url` |  | text | adresa zdroje, pokud asset pochází z webu |
+| `source.date` |  | text | datum vzniku nebo stažení, RRRR-MM-DD |
+| `voices` |  | celé číslo 1 až 128 | nejvýš hlasů celkem; výchozí 40 |
+| `categories` |  | mapa id → objekt | kategorie → přepsání výchozích hodnot (SOUND_CATEGORIES) |
+| `categories[].voices` |  | celé číslo 1 až 64 | nejvýš hlasů kategorie |
+| `categories[].priority` |  | celé číslo 0 až 10 | priorita 0–10; při nedostatku hlasů se krade nejnižší |
+| `categories[].send` |  | číslo 0 až 1 | podíl do dozvuku 0–1 |
+| `categories[].ref` |  | číslo 0.1 až 100 | vzdálenost plné hlasitosti, m |
+| `categories[].rolloff` |  | číslo 0.05 až 10 | strmost útlumu za ref |
+| `categories[].range` |  | číslo 1 až 1000000000 | dosah, m; za 70 % dosahu zvuk dozní do nuly |
+| `clips` | ano | mapa id → objekt | id klipu → soubor |
+| `clips[].file` | ano | text | cesta ke zvukovému souboru balíku (.ogg, .opus, .wav, .mp3); musí být v assets manifestu |
+| `clips[].gain` |  | číslo -60 až 12 | úprava hlasitosti klipu, dB |
+| `steps` |  | mapa id → text | povrch materiálu (pole surface, SURFACES) → událost kroku po něm |
+| `events` | ano | mapa id → objekt | id události (např. plasma.fire, step.stone) → událost |
+| `events[].category` | ano | `weapon` · `impact` · `explosion` · `prop` · `player` · `step` · `pickup` · `ui` · `creature` · `ambient` | kategorie (limity hlasů, útlum, dozvuk) |
+| `events[].clips` | ano | pole: text (aspoň 1) | varianty; hraje se náhodně bez opakování („pytel“) |
+| `events[].gain` |  | číslo -60 až 12 | hlasitost události, dB |
+| `events[].gainVar` |  | číslo 0 až 24 | náhodný rozptyl hlasitosti ±, dB |
+| `events[].pitchVar` |  | číslo 0 až 0.5 | náhodný rozptyl výšky ± (0,05 = ±5 % rychlosti přehrávání) |
+| `events[].voices` |  | celé číslo 1 až 32 | nejvýš hlasů této události; výchozí 4 |
+| `events[].priority` |  | celé číslo 0 až 10 | priorita 0–10; výchozí z kategorie |
+| `events[].cooldown` |  | číslo 0 až 10 | nejkratší odstup přehrání, s |
+| `events[].burst` |  | celé číslo 1 až 16 | kolik přehrání smí v jednom cooldownu; výchozí 1 |
+| `events[].ref` |  | číslo 0.1 až 100 | vzdálenost plné hlasitosti, m; výchozí z kategorie |
+| `events[].rolloff` |  | číslo 0.05 až 10 | strmost útlumu; výchozí z kategorie |
+| `events[].range` |  | číslo 1 až 1000000000 | dosah, m; výchozí z kategorie |
+| `events[].send` |  | číslo 0 až 1 | podíl do dozvuku; výchozí z kategorie |
+| `events[].loop` |  | ano/ne | smyčka (hraje, dokud ji běh nezastaví) |
+| `events[].far` |  | text | id vzdálené verze, která hraje místo této dál než farFrom |
+| `events[].farFrom` |  | číslo 1 až 10000 | od jaké vzdálenosti hraje vzdálená verze, m |
+| `events[].duck` |  | číslo -40 až 0 | ztlumení ambience při přehrání, dB (výbuch) |
 
 ## Součásti prefabu (`components`)
 

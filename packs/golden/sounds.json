@@ -1,0 +1,33 @@
+{
+  "xspace": 1,
+  "kind": "sounds",
+  "source": {
+    "tool": "golden",
+    "generator": "tools/golden/sounds.mjs",
+    "license": "own",
+    "author": "Kristína (Claude) pro Ondřeje Kaplana",
+    "date": "2026-12-05"
+  },
+  "clips": {
+    "plasma.fire.1": { "file": "sounds/plasma_fire_1.wav" },
+    "plasma.fire.2": { "file": "sounds/plasma_fire_2.wav" },
+    "plasma.fire.3": { "file": "sounds/plasma_fire_3.wav" },
+    "step.stone.1": { "file": "sounds/step_stone_1.wav" },
+    "step.stone.2": { "file": "sounds/step_stone_2.wav" },
+    "step.stone.3": { "file": "sounds/step_stone_3.wav" },
+    "step.stone.4": { "file": "sounds/step_stone_4.wav" }
+  },
+  "steps": { "concrete": "step.stone", "stone": "step.stone", "tile": "step.stone" },
+  "events": {
+    "plasma.fire": { "category": "weapon", "clips": ["plasma.fire.1", "plasma.fire.2", "plasma.fire.3"], "gain": -8, "gainVar": 1.5, "pitchVar": 0.05, "voices": 4 },
+    "step.stone": {
+      "category": "step",
+      "clips": ["step.stone.1", "step.stone.2", "step.stone.3", "step.stone.4"],
+      "gain": 0,
+      "gainVar": 2,
+      "pitchVar": 0.06,
+      "voices": 2,
+      "cooldown": 0.12
+    }
+  }
+}
