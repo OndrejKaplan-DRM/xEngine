@@ -1,0 +1,42 @@
+{
+  "name": "xEngine",
+  "id": "xengine",
+  "stage": "S2",
+  "author": "Ondřej Kaplan",
+  "repo": "https://github.com/OndrejKaplan-DRM/xEngine",
+  "distribution": "private",
+  "ai": {
+    "tools": [
+      "Claude"
+    ],
+    "models": [],
+    "tokens": "neznámé",
+    "note": "sešny svodná, A, B (docs/04_SESNY.md)"
+  },
+  "env": {
+    "gpu_low": "Intel HD 520"
+  },
+  "profiles": {
+    "0 clean": {
+      "use": "nástroje"
+    },
+    "1 low": {
+      "device": "Lenovo T460, Intel HD 520, 8 GB, 1920×1080 při 125 %",
+      "note": "jediný závazný a změřený stupeň"
+    },
+    "2 mid": {},
+    "3 high": {
+      "device": "herní PC do 35 000 Kč, 8 GB VRAM"
+    },
+    "source": "D-029, docs/06_ROZPOCTY.md"
+  },
+  "budgets": {
+    "source": "docs/06_ROZPOCTY.md (xBench 0.2 na T460, nejhorší medián ze tří běhů)"
+  },
+  "std": {
+    "stage": "S2",
+    "std_version": "1.0.0",
+    "changelog": "docs/STATE.md",
+    "owners": "CLAUDE.md → Co komu patří; změny jen návrhem docs/navrhy/N-301-standardy.md"
+  }
+}
