@@ -1,10 +1,28 @@
 # Stav
 
-**Verze:** základ 2, znění 12 · 5. 12. 2026 · větev `zaklad-2` (shodná s `main`) · vlna 2 sloučená v polovině (D-048)
+**Verze:** základ 2, znění 13 · 5. 12. 2026 · větev `zaklad-2` (shodná s `main`) · vlna 2 sloučená v polovině (D-048)
 **Co se dělá a co čeká na koho:** `TODO.md` (D-038). Tady je stav základu, čísla a co je ověřené.
 **Další krok:** vlna 2, sešny A a B podle oddílu „vlna 2“ a dodatků nahoře v `docs/sesny/START_A.md` a `START_B.md`.
 
 Základ 2 = znění 2 základu 1 + sloučená vlna 1 (sešna A `230b3ee`, sešna B `754f46d`) + zkouška A × B + rozhodnuté návrhy a rozpory (D-029 až D-034) + rozpočty podle tří běhů xBench 0.2.
+
+## Znění 13 základu 2 (5. 12. 2026 v noci, svodná main 04): světlo zlatého vzorku (D-060), zvukové události (N-202, D-061), `level.openFace` (D-062)
+
+Ondřej 5. 12. 22:41: „Chci -> (a), poté (b), poté (c), tedy nakonec /session-handoff“: (a) okolní světlo zlatého vzorku × π a svítivosti N-105, ověřené nanečisto s větví sešny A; (b) zvuk z Arény (Z-2); (c) předávka.
+
+| Co | Kde | Ověřeno |
+|---|---|---|
+| D-060: `env.ambient` zlatého vzorku × π (0,1885 / 0,2042 / 0,2513); N-105 varianta 3: lampa 30 cd, `l_start` 6 cd u dveří [2,5; 2,7; 1,2] místo místa lampy, chodba a laboratoř 8 cd, sklad 10 cd a hala 4 × 140 cd beze změny, expozice 0,6; xView `AmbientLight` síla 1 | `tools/golden/make.mjs`, `packs/golden`, `tools/xview/main.js` | 8 variant (E1 až E8) proti testům sešny A; jas snímků v enginu A (swiftshader, luma, před → po): start s lampou 169,5 → 128,4; start bez lampy 87,6 → 55,9; chodba 169,6 → 121,0; laboratoř 210,2 → 162,3; hala 154,3 → 153,6; přepálených ≤ 1,7 %. Lampy 20 cd a bez `l_start` (E6) shodily `a_18` a `a_26` |
+| D-062: pravidlo `level.openFace` (dotýkající se buňky, společná stěna nepokrytá portály) | `src/xspace/validate.js`, mutace v T1 (156 kontrol) | jediný nález ve všech balících: `house_1` sešny B (`c_yard_11` | `c_yard_12`, 79,12 m², portály 0 m²), který našla T1f |
+| D-061, N-202: zkušební druh `sounds` (`clips`, `events`, `steps`, `categories`), výpočty `sound.js` (útlum, propust, mez −48 dB, pytel, cooldown s dávkou, krádež hlasů), validátor (`sound.*`, `ref.clip`, `ref.sound`, `ref.asset`, `pack.dupeSound`), spojení balíků (`soundFrom`) | `src/xspace/formats-sound.js` (93 ř.), `sound.js` (110), `check-sound.js` (78), `load.js`, `formats.js` (493), `validate.js` (375) | T1h 47 kontrol: útlum 121 650 bodů a propust proti doslovnému přepisu z `bank.js` Arény (rozdíl 0), kategorie = `CAT`, pytel bez opakování, cooldown, krádež hlasů, 18 mutací validátoru, spojení balíků. T1h našla přebuzené klipy kroku (špička 32 767) → normalizace na 0,89 |
+| zlatý vzorek: `plasma.fire` (3 klipy) a `step.stone` (4 klipy, kroky po `concrete`, `stone`, `tile`), deterministické WAV 22 050 Hz, 16 b, mono (3 × 9 746 B, 4 × 4 896 B) v `assets` s licencí `own`; puška `primary.sounds.fire` | `tools/golden/sounds.mjs` (96 ř.), `make.mjs` (489) | `xspace-check packs/golden --strict` 0 chyb, 0 varování; T1 bajtová shoda; `xlab.html` nese 7 souborů balíku (47,7 kB) |
+| dodatky znění 13: A přepne `AMBIENT_PI` na `false`, A-6 zvuk za běhu; B opraví generátor domu (`level.openFace`), předvolby okolního světla × π, B-1 banka Arény jako balík | `START_A.md`, `START_B.md`, `N-202-zvukove-udalosti.md`, `02_KONTRAKTY.md` | — |
+
+**Sloučení nanečisto** `main` `80b881c` + `sesna-a` `57d00a0` + `sesna-b` `d053856`, v testu `AMBIENT_PI = false` (23:13 až 23:25, bez konfliktu): **A 510 kontrol ve 35 sadách, 0 selhalo** (`a_12` snímek ze startu proti xView: rozdíl 1,31 z 255, jas xView 80,4 × xLab 81,0; `a_14` start, laboratoř, hala 1,87 / 1,08 / 0,46). Základ 459, 1 selhalo (T1f nadmnožina na `house_1`). B 289, 8 selhalo v 2 z 10 sad: `level.openFace` u `house_1` (test domu, kontrola balíku, validátor v prohlížeči u všech 4 levelů, protože hlásí celý balík), zapečení `house_1` 61,7 s proti mezi 60 s, generování domu nejhůř 1 209,3 ms proti 1 s (medián 347,1 ms; v předchozích bězích 751,0 a 996,4 ms). A × B 49, 1 selhalo (validátor `gen_demo`, `level.openFace`). Všechna selhání jsou data nebo časové meze sešny B.
+
+**Regrese na samotném `main` `293cdc9`** (23:29 až 23:34): základ **457, 0 selhalo** (T0 41, T1 156, T1b 14, T1c 27, T1d 31, T1e 16, T1f 19, T1g 31, T1h 47, T4 47, T2 16, T3 12); B 201 v 7 sadách, 0 selhalo; A × B 37, 0 selhalo; **A 400, 5 selhalo ve 3 z 26 sad**, a to záměrně přechodně: `main` nese kopii kódu sešny A z vlny 2 (`3c6bab0`), která okolní světlo π ještě nedělí, takže se zlatým vzorkem × π svítí v okolním členu π× víc: `a_12` a `a_14` (xView × xLab, rozdíl 11,39 až 28,19 z 255, jas xView 80,4 × xLab 108,4) a `a_26` „po zhasnutí lamp haly je stojan tmavší“ (jas 33 → 24, mez polovina). S kódem sešny A z `57d00a0` a `AMBIENT_PI = false` prošlo všech 510 (nanečisto výše). Zelená skupina A na `main` = sloučení sešny A do základu (vlna), nebo až sešna A sloučí znění 13 a vlna se sloučí.
+
+Past ve sloučení nanečisto: když `npm test` skončí dřív než `build` (tady T1f), zůstane v `dist/` stará `xview.html` a `a_12` / `a_14` hlásí falešný rozdíl xView × xLab (37,65 z 255, jas 43,5 × 81,0). Skript skupin teď staví vždy zvlášť.
 
 ## Znění 12 základu 2 (5. 12. 2026, svodná main 04): standardy STANDARDS (N-301, D-059)
 

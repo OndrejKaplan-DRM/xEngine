@@ -9,7 +9,7 @@ Jediný přehled napříč sešnami. Podrobnosti jsou jinde (odkazy u řádků);
 - Řádek = jedna věc, kdo, stav, kde je podrobně. Čísla jen změřená, s místem měření.
 - Čerstvý oddíl sešny je na její větvi, než se sloučí: `git show origin/sesna-a:TODO.md`, `git show origin/sesna-b:TODO.md`.
 
-**Základ:** `zaklad-2` = `main` = `integrace-1`, základ 2 znění 12 (5. 12. 2026: standardy N-301, D-059; etapa S2 splněná). Hlavy sešen 5. 12.: `sesna-a` = `57d00a0` (27. 11.; znění 11 sloučené), `sesna-b` = `d053856` (25. 11.; znění 10 sloučené). Obě se zněním 12 nanečisto bez konfliktu (`git merge-tree`). Regrese na `main`: 1 051 kontrol, 0 selhalo (25. 11.); `npm test` 5. 12.: 409, 0 selhalo (`docs/STATE.md`).
+**Základ:** `zaklad-2` = `main` = `integrace-1`, základ 2 znění 13 (5. 12. 2026 v noci: světlo zlatého vzorku D-060, zvukové události N-202 / D-061, `level.openFace` D-062). Hlavy sešen 5. 12.: `sesna-a` = `57d00a0` (27. 11.; znění 11 sloučené), `sesna-b` = `d053856` (25. 11.; znění 10 sloučené). Nanečisto se zněním 13 bez konfliktu: A 510 / 0 (s `AMBIENT_PI = false`), B a A × B selhávají jen na `level.openFace` v `house_1` a časových mezích B. Na samotném `main`: základ 457 / 0, B 201 / 0, A × B 37 / 0, A 400 / 5 (stará kopie kódu A bez dělení π; přechodně, `docs/STATE.md`).
 
 ## Čeká na Ondřeje
 
